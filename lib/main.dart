@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'models/dashboard_data.dart';
 import 'widgets/stat_card.dart';
+import 'widgets/quick_action_card.dart';
+import 'widgets/activity_tile.dart';
 
 void main() {
   runApp(const StudentDashboardApp());
@@ -36,11 +38,11 @@ class DashboardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // A. HEADER SECTION
+              // 1. HEADER SECTION
               _buildHeader(),
               const SizedBox(height: 24),
 
-              // B. OVERVIEW (STATISTICS ROW)
+              // 2. OVERVIEW (STATISTICS ROW)
               const Text(
                 'Overview',
                 style: TextStyle(
@@ -62,6 +64,49 @@ class DashboardScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 24),
+
+              // 3. QUICK ACTIONS GRID (2x2)
+              const Text(
+                'Quick Actions',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF1E2235),
+                ),
+              ),
+              const SizedBox(height: 12),
+              GridView.count(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 1.25,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: quickActions
+                    .map((action) => QuickActionCard(action: action))
+                    .toList(),
+              ),
+              const SizedBox(height: 24),
+
+              // 4. RECENT ACTIVITY LIST
+              const Text(
+                'Recent Activity',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF1E2235),
+                ),
+              ),
+              const SizedBox(height: 12),
+              ListView.builder(
+                itemCount: recentActivities.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return ActivityTile(activity: recentActivities[index]);
+                },
+              ),
+              const SizedBox(height: 12),
             ],
           ),
         ),
