@@ -1,17 +1,20 @@
-# student_dashboard
+# Modern Student Dashboard App UI
 
-A new Flutter project.
+## About the Project
+Modern Student Dashboard App UI is a single-screen mobile application built with Flutter for university students at Addis Ababa University. It provides an organized overview of academic life, including enrolled courses, assignments due, GPA, attendance, quick service shortcuts, recent academic updates, and course progress tracking.
 
-## Getting Started
+## Application Screenshot
+![Modern Student Dashboard Screenshot](assets/screenshot.png)
 
-This project is a starting point for a Flutter application.
+## Widgets and Concepts Used
+- **Layout & Structure:** `Scaffold`, `SafeArea`, `SingleChildScrollView`, `Column`, `Row`, `Expanded`, `SizedBox`, `Container`, `Padding`
+- **Cards & Visual Elements:** `Card`, `CircleAvatar`, `Icon`, `Text`, `ClipRRect`, `LinearProgressIndicator`
+- **Grids & Lists:** `GridView.count` (2×2 Quick Actions grid) and `ListView.builder` (vertical Recent Activity list and horizontal My Courses carousel)
+- **Code Organization & Theming:** Extracted reusable custom widgets (`StatCard`, `QuickActionCard`, `ActivityTile`, `CourseCard`), separated hardcoded models (`dashboard_data.dart`), and applied consistent Material 3 colors and typography.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Git Commit History
+This repository was built incrementally with meaningful commits tracking each development stage:
+1. Initial Flutter project setup for `student_dashboard`
+2. Add header and overview statistics cards
+3. Add Quick Actions grid and Recent Activity list
+4. Add horizontal My Courses section, reusable CourseCard widget, screenshot, and README

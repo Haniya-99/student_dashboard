@@ -3,6 +3,7 @@ import 'models/dashboard_data.dart';
 import 'widgets/stat_card.dart';
 import 'widgets/quick_action_card.dart';
 import 'widgets/activity_tile.dart';
+import 'widgets/course_card.dart';
 
 void main() {
   runApp(const StudentDashboardApp());
@@ -106,7 +107,29 @@ class DashboardScreen extends StatelessWidget {
                   return ActivityTile(activity: recentActivities[index]);
                 },
               ),
+              const SizedBox(height: 24),
+
+              // 5. MY COURSES (HORIZONTAL SCROLLING)
+              const Text(
+                'My Courses',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF1E2235),
+                ),
+              ),
               const SizedBox(height: 12),
+              SizedBox(
+                height: 215,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: enrolledCourses.length,
+                  itemBuilder: (context, index) {
+                    return CourseCard(course: enrolledCourses[index]);
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
             ],
           ),
         ),
